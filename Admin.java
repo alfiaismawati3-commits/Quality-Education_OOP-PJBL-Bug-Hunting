@@ -21,12 +21,33 @@ public class Admin extends User implements Notifiable {
     }
  
     public void validasiMateri(Materi materi) {
-        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-        materi.setValidasi("Telah divalidasi oleh " + getUsername());
-        materi.setWaktuValidasi(LocalDateTime.now().format(dtf));
-        System.out.println("Sistem: Materi '" + materi.getJudulMateri()
+    try {
+        if (materi == null)
+            throw new IllegalArgumentException(
+                "Objek materi tidak boleh null.");
+        if (materi.getJudulMateri() == null 
+                || materi.getJudulMateri().isBlank())
+            throw new IllegalArgumentException(
+                "Judul materi tidak boleh kosong.");
+
+        DateTimeFormatter dtf = 
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        materi.setValidasi(
+            "Telah divalidasi oleh " + getUsername());
+        materi.setWaktuValidasi(
+            LocalDateTime.now().format(dtf));
+        System.out.println("Sistem: Materi '" 
+            + materi.getJudulMateri() 
             + "' berhasil divalidasi.");
+
+    } catch (IllegalArgumentException e) {
+        System.out.println("[ERROR] Validasi gagal: " 
+            + e.getMessage());
+    } finally {
+        System.out.println("[LOG] validasiMateri() oleh " 
+            + getUsername() + " selesai.");
     }
+}
  
     public void tampilkanProfil() {
         System.out.println("Profil Admin");

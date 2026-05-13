@@ -30,9 +30,7 @@ public class Materi {
         System.out.println("Waktu Validasi : " + waktuValidasi);
         if (pembuat != null) {
             System.out.println("Dibuat Oleh    : " + pembuat.getUsername());
-        } else {
-            System.out.println("Dibuat Oleh    : -");
         }
         System.out.println("---------------------");
     }
-}   
+}

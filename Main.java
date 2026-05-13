@@ -6,8 +6,9 @@ public class Main {
 
     public static void main(String[] args) {
 
+        User       user1   = new User("alice_w", "alice99");
         Instruktur ins1   = new Instruktur("pak_bayu", "pass123", "INS-001");
-        Admin      adm1   = new Admin("admin1", "admin123", "ADM-01");
+        Admin      adm1   = new Admin("admin_sari", "admin99", "ADM-001");
         Siswa      siswa1 = new Siswa("budi_s", "budi99", "SIS-001", "menengah");
         Siswa      siswa2 = new Siswa("citra_r", "citra22", "SIS-002", "pemula");
 
@@ -16,18 +17,14 @@ public class Main {
             "Object-Oriented Analysis",
             "Software Design",
             "Mempelajari Transformasi ERD ke Class Diagram",
-            null
+            ins1
         );
 
         System.out.println("[ PROSES LOGIN ]");
         adm1.login();
 
         System.out.println("\n[ STATUS AWAL ]");
-        try {
-            m1.tampilkanInfo();
-        } catch (NullPointerException e) {
-            System.out.println("Terjadi Error, data pembuat materi tidak ditemukan.");
-        }
+        m1.tampilkanInfo();
 
         System.out.println("[ PROSES VALIDASI OLEH ADMIN ]");
         adm1.validasiMateri(m1);
